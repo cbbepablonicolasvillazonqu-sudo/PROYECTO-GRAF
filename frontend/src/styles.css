@@ -1,0 +1,256 @@
+/* ==========================================================================
+   AUTOPARTS — Sistema de Diseño "OEM Microfiche & Precision Workshop"
+   Inspirado en catálogos técnicos McMaster-Carr, Bosch Aftermarket y Haynes
+   ========================================================================== */
+
+:root {
+  --workshop-paper: #F2EFE9;
+  --workshop-surface: #FAF8F5;
+  --workshop-panel: #E6E2D8;
+  --workshop-ink: #141413;
+  --workshop-muted: #52504A;
+  --workshop-rule: #C8C3B8;
+  --brembo-red: #C82020;
+  --brembo-red-dark: #9E1616;
+  --fitment-green: #146C32;
+  --oem-navy: #1B365D;
+  --warning-ochre: #9A4B06;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--workshop-paper);
+  color: var(--workshop-ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+}
+
+/* Tipografía Técnica */
+.font-industrial,
+h1, h2, .heading-tech {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-code,
+.tabular-data {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Retícula Técnica de Plano Mecánico (Blueprint / Microficha) */
+.industrial-grid-bg {
+  background-color: #141413;
+  background-image:
+    linear-gradient(to right, rgba(250, 248, 245, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 248, 245, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Retícula Milimetrada Clara para Fondos de Piezas */
+.blueprint-light-grid {
+  background-color: #EAE6DF;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Línea Superior de Calibración Técnica */
+.hazard-stripe {
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #C82020 0%,
+    #C82020 25%,
+    #141413 25%,
+    #141413 100%
+  );
+}
+
+/* Placa de Chasis Remachada (VIN Tag Aesthetic) */
+.chassis-plate {
+  background-color: #1A1918;
+  border: 1px solid #3D3B37;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  position: relative;
+}
+
+/* Ficha de Despiece OEM (Sustituye las tarjetas SaaS genéricas) */
+.part-card {
+  background-color: var(--workshop-surface);
+  border: 1px solid var(--workshop-ink);
+  border-radius: 2px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.part-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0px var(--workshop-ink);
+}
+
+/* Contenedores Técnicos Estructurales */
+.tech-sheet {
+  background-color: var(--workshop-surface);
+  border: 1px solid var(--workshop-ink);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0px rgba(20, 20, 19, 0.12);
+}
+
+.tech-cell {
+  border-color: var(--workshop-rule);
+}
+
+/* Código de barras decorativo CSS para etiquetas OEM y despacho */
+.barcode-strip {
+  background: repeating-linear-gradient(
+    90deg,
+    #141413 0px,
+    #141413 2px,
+    transparent 2px,
+    transparent 4px,
+    #141413 4px,
+    #141413 5px,
+    transparent 5px,
+    transparent 8px,
+    #141413 8px,
+    #141413 11px,
+    transparent 11px,
+    transparent 13px
+  );
+  height: 18px;
+}
+
+/* Accesibilidad WCAG 2.2 AA: Foco de teclado altamente visible */
+:focus-visible {
+  outline: 2px solid var(--brembo-red) !important;
+  outline-offset: 2px !important;
+}
+
+/* Respeto a movimiento reducido (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scrollbar técnica sobria */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #E6E2D8;
+}
+::-webkit-scrollbar-thumb {
+  background: #78756D;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #141413;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.15s ease-out forwards;
+}
+
+/* Asistente técnico: contenido generado por el modelo (inyectado vía innerHTML) */
+.chat-prose {
+  line-height: 1.55;
+}
+
+.chat-prose > * + * {
+  margin-top: 0.5rem;
+}
+
+.chat-prose ul {
+  list-style: square;
+  padding-left: 1.1rem;
+}
+
+.chat-prose ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+
+.chat-prose li + li {
+  margin-top: 0.2rem;
+}
+
+.chat-prose li::marker {
+  color: var(--brembo-red);
+}
+
+.chat-prose strong {
+  font-weight: 700;
+  color: var(--workshop-ink);
+}
+
+.chat-prose code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85em;
+  background-color: var(--workshop-panel);
+  padding: 0 0.3rem;
+}
+
+/* Indicador de escritura: tres bloques que parpadean en secuencia */
+.chat-typing {
+  display: flex;
+  gap: 4px;
+  padding: 6px 0;
+}
+
+.chat-typing span {
+  width: 7px;
+  height: 7px;
+  background-color: var(--workshop-ink);
+  animation: chatBlink 1s infinite ease-in-out;
+}
+
+.chat-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.chat-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes chatBlink {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* Impresión de Facturas y Órdenes de Empaque */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-area,
+  .printable-area * {
+    visibility: visible;
+  }
+  .printable-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    border: 1px solid #000 !important;
+    padding: 16px !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

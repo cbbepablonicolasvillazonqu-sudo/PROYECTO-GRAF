@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <title>AUTOPARTS // Catálogo Técnico OEM & Sistema de Gestión Automotriz</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Tipografías de Ingeniería: Space Grotesk (Display), Plus Jakarta Sans (UI), IBM Plex Mono (OEM/VIN/Precios) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+          colors: {
+            paper: '#F2EFE9',
+            surface: '#FAF8F5',
+            panel: '#E6E2D8',
+            ink: {
+              DEFAULT: '#141413',
+              muted: '#52504A',
+              light: '#78756D'
+            },
+            rule: {
+              DEFAULT: '#C8C3B8',
+              dark: '#141413'
+            },
+            brembo: {
+              DEFAULT: '#C82020',
+              dark: '#9E1616',
+              light: '#FDE8E8'
+            },
+            fitment: {
+              DEFAULT: '#146C32',
+              light: '#E6F4EA'
+            },
+            oem: {
+              DEFAULT: '#1B365D',
+              light: '#E8EEF5'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#F2EFE9] text-[#141413] font-sans antialiased selection:bg-[#C82020] selection:text-white min-h-screen flex flex-col">
+  <app-root></app-root>
+</body>
+</html>

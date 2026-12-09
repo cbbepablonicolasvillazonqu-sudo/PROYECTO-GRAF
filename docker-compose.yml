@@ -1,0 +1,85 @@
+services:
+  mariadb:
+    image: mariadb:11.2
+    container_name: autoparts_mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_autoparts_2026}
+      MARIADB_DATABASE: ${DB_NAME:-autoparts_mvp}
+      MARIADB_USER: ${DB_USER:-autoparts_user}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-autoparts_pass_2026}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    networks:
+      - autoparts-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: autoparts_backend_mvc
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: 3000
+      DB_HOST: mariadb
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-autoparts_mvp}
+      DB_USER: ${DB_USER:-autoparts_user}
+      DB_PASSWORD: ${DB_PASSWORD:-autoparts_pass_2026}
+      JWT_SECRET: ${JWT_SECRET:-autoparts_super_secret_jwt_key_2026_mvc}
+      # Chatbot: Ollama corre en el host (fuera de Docker) y se alcanza vía host.docker.internal
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma3}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${BACKEND_PORT:-3000}:3000"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    networks:
+      - autoparts-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: autoparts_frontend_angular
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-4200}:80"
+    depends_on:
+      - backend
+    networks:
+      - autoparts-net
+
+  adminer:
+    image: adminer:latest
+    container_name: autoparts_adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: mariadb
+    depends_on:
+      - mariadb
+    networks:
+      - autoparts-net
+
+volumes:
+  mariadb_data:
+
+networks:
+  autoparts-net:
+    driver: bridge

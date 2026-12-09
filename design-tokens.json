@@ -1,0 +1,45 @@
+{
+  "name": "AutoParts Pro - OEM Microfiche & Precision Workshop",
+  "version": "2.0.0",
+  "colors": {
+    "background": {
+      "paper": "#F2EFE9",
+      "surface": "#FAF8F5",
+      "panel": "#E6E2D8",
+      "carbon": "#141413",
+      "carbonElevated": "#1F1E1C"
+    },
+    "text": {
+      "primary": "#141413",
+      "secondary": "#52504A",
+      "inverse": "#FAF8F5"
+    },
+    "border": {
+      "strong": "#141413",
+      "subtle": "#C8C3B8"
+    },
+    "accent": {
+      "bremboRed": "#C82020",
+      "bremboRedHover": "#A31616",
+      "fitmentGreen": "#146C32",
+      "oemNavy": "#1B365D",
+      "warningOchre": "#9A4B06"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "display": "'Space Grotesk', sans-serif",
+      "sans": "'Plus Jakarta Sans', sans-serif",
+      "mono": "'IBM Plex Mono', monospace"
+    }
+  },
+  "radii": {
+    "none": "0px",
+    "technical": "2px",
+    "control": "4px"
+  },
+  "borders": {
+    "structural": "1px solid #141413",
+    "cell": "1px solid #C8C3B8"
+  }
+}
